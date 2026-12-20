@@ -294,4 +294,4 @@ scenarios:
 | CHK-STORE-01, CHK-STORE-02 | [CHK-STORE-01](https://github.com/MarryBye/TestCycleIPZ403/issues/21), [CHK-STORE-02](https://github.com/MarryBye/TestCycleIPZ403/issues/22) |
 | AUTOTEST-API-STORE | [AUTOTEST-API-STORE](https://github.com/MarryBye/TestCycleIPZ403/issues/23) |
 | LOAD-WARMUP, LOAD-STRESS (Sprint 2) | [LOAD-WARMUP](https://github.com/MarryBye/TestCycleIPZ403/issues/24), [LOAD-STRESS](https://github.com/MarryBye/TestCycleIPZ403/issues/25) |
-| Pull Request | Додається після відкриття PR |
+| Pull Request та CI | [PR #26](https://github.com/MarryBye/TestCycleIPZ403/pull/26), перевірка Playwright (chromium) у вкладці Checks PR |
