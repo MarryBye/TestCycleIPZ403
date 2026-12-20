@@ -1,0 +1,15 @@
+{
+  "name": "test-cycle-ipz-403",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Командний проєкт з дисципліни «Якість програмного забезпечення та тестування»: UI, API, навантажувальне тестування та CI/CD",
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test ui_",
+    "test:api": "playwright test api_",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
+}

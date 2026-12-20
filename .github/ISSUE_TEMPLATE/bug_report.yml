@@ -1,0 +1,108 @@
+name: Bug Report
+description: Оформлення дефекту (UI, API або Performance) за результатами ручного чи автоматизованого прогону
+title: "[BUG] "
+labels:
+  - "type: bug"
+body:
+  - type: input
+    id: bug_id
+    attributes:
+      label: ID дефекту
+      description: "Унікальний ідентифікатор, наприклад: BUG-UI-01, BUG-API-01, BUG-PERF-01"
+      placeholder: "BUG-UI-01"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Критичність
+      options:
+        - Critical
+        - Major
+        - Minor
+    validations:
+      required: true
+
+  - type: dropdown
+    id: module
+    attributes:
+      label: Модуль
+      options:
+        - UI Frontend (AcademyBugs)
+        - Backend API /pet (Swagger Petstore)
+        - Backend API /store (Swagger Petstore)
+        - Performance (Artillery)
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Кроки відтворення
+      description: Нумерований список кроків, які приводять до дефекту
+      placeholder: |
+        1. Відкрити ...
+        2. Натиснути ...
+        3. Спостерігати ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Очікуваний результат
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Фактичний результат
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Скріншот / докази
+      description: Перетягніть файл зображення у поле або додайте посилання на артефакт
+    validations:
+      required: true
+
+  - type: input
+    id: use_case
+    attributes:
+      label: Пов'язаний Use Case
+      description: "Наприклад: US-01 (#12)"
+      placeholder: "US-01 (#12)"
+    validations:
+      required: true
+
+  - type: input
+    id: test_case
+    attributes:
+      label: Провалений Test Case
+      description: "Наприклад: TC-02 (#15)"
+      placeholder: "TC-02 (#15)"
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Середовище
+      description: "Браузер/ОС або URL API"
+      placeholder: "Chrome 140, Windows 11 / https://petstore.swagger.io/v2"
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Перевірки перед створенням
+      options:
+        - label: Перевірено, що такий дефект ще не зареєстрований
+          required: true
+        - label: Критичність відповідає впливу дефекту
+          required: true
+        - label: Додано посилання на Use Case і провалений Test Case
+          required: true

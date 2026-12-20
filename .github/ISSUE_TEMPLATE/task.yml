@@ -1,0 +1,92 @@
+name: Task / Use Case / Test Case / Autotest
+description: Планування задачі команди на дошці GitHub Project
+title: "[TASK] "
+labels:
+  - "type: test-case"
+body:
+  - type: dropdown
+    id: role
+    attributes:
+      label: Роль / виконавець
+      options:
+        - Учасник 1 — QA Lead, CI/CD & E2E Architect
+        - Учасник 2 — Frontend UI QA Engineer
+        - Учасник 3 — Backend API QA Engineer
+        - Учасник 4 — Performance & Analytics QA Engineer
+    validations:
+      required: true
+
+  - type: dropdown
+    id: type
+    attributes:
+      label: Тип артефакту
+      options:
+        - Use Case
+        - Test Case
+        - Autotest
+        - Load Test
+        - Bug
+        - Docs
+        - Setup / Infra
+    validations:
+      required: true
+
+  - type: dropdown
+    id: sprint
+    attributes:
+      label: Спринт
+      options:
+        - Sprint 1
+        - Sprint 2
+        - Release
+    validations:
+      required: true
+
+  - type: dropdown
+    id: module
+    attributes:
+      label: Модуль
+      options:
+        - UI
+        - API /pet
+        - API /store
+        - CI/CD
+        - Performance
+        - Report
+    validations:
+      required: true
+
+  - type: input
+    id: artifact_id
+    attributes:
+      label: ID артефакту
+      description: "Наприклад: US-01, TC-01, BUG-UI-01"
+      placeholder: "US-01"
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Опис задачі
+      description: Коротко, що потрібно зробити і який результат очікується
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Критерії готовності (Definition of Done)
+      description: Перелік перевірок, після яких задачу можна закривати
+      placeholder: |
+        - [ ] Артефакт створено та додано докази
+        - [ ] За потреби створено PR і отримано Code Review
+        - [ ] CI зелений
+        - [ ] Оновлено матрицю трасування / чернетку звіту
+    validations:
+      required: true
+
+  - type: input
+    id: related
+    attributes:
+      label: Пов'язані Issues / Use Case
+      description: "Наприклад: #12, US-01"
+      placeholder: "US-01 (#12)"
