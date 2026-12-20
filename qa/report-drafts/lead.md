@@ -116,7 +116,7 @@ Issue: https://github.com/MarryBye/TestCycleIPZ403/issues/4
 
 UI-тести використовують повний URL `https://academybugs.com/find-bugs/`, оскільки `baseURL` у `playwright.config.js` вказує на Swagger Petstore. Локальний запуск: `npx playwright test tests/ui_cart.spec.js --project=chromium` (результат: 2 passed).
 
-PR: посилання буде додано після створення Pull Request.
+PR: https://github.com/MarryBye/TestCycleIPZ403/pull/10.
 
 ### 3.4 Конфігурація Playwright
 
