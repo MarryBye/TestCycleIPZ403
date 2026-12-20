@@ -5,10 +5,10 @@
 
 | Use Case | Test Case | Потік | Статус ручного прогону | Автотест | Bug Report |
 |---|---|---|---|---|---|
-| US-01 | TC-01 | Happy path | Pass | `tests/ui_cart.spec.js` | — |
-| US-01 | TC-02 | Alternative flow | Fail | — | BUG-UI-01 |
-| US-02 | TC-03 | Happy path | Pass | `tests/ui_cart.spec.js` | — |
-| US-02 | TC-04 | Alternative flow | Fail | — | BUG-UI-02 |
+| US-01 (#1) | TC-01 (#5) | Happy path | Pass | `tests/ui_cart.spec.js` (#9) | — |
+| US-01 (#1) | TC-02 (#6) | Alternative flow | Fail | — | BUG-UI-01 (#3) |
+| US-02 (#2) | TC-03 (#7) | Happy path | Pass | `tests/ui_cart.spec.js` (#9) | — |
+| US-02 (#2) | TC-04 (#8) | Alternative flow | Fail | — | BUG-UI-02 (#4) |
 | US-03 | TC-05 | Happy path | Pass | `tests/ui_catalog.spec.js` | — |
 | US-03 | TC-06 | Alternative flow | Fail | — | BUG-UI-03 |
 | US-04 | TC-07 | Happy path | Pass | `tests/ui_catalog.spec.js` | — |
