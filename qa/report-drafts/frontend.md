@@ -47,5 +47,5 @@ Sprint 1. Модуль UI Frontend. Початкова сторінка: [Find B
 | US-03, US-04 | [US-03](https://github.com/MarryBye/TestCycleIPZ403/issues/11), [US-04](https://github.com/MarryBye/TestCycleIPZ403/issues/12) |
 | TC-05, TC-06, TC-07, TC-08 | [TC-05](https://github.com/MarryBye/TestCycleIPZ403/issues/13), [TC-06](https://github.com/MarryBye/TestCycleIPZ403/issues/14), [TC-07](https://github.com/MarryBye/TestCycleIPZ403/issues/15), [TC-08](https://github.com/MarryBye/TestCycleIPZ403/issues/16) |
 | AUTOTEST-UI-CATALOG | [AUTOTEST-UI-CATALOG](https://github.com/MarryBye/TestCycleIPZ403/issues/17) |
-| BUG-UI-03, BUG-UI-04 | TODO: посилання на Issues після створення через Bug Report |
+| BUG-UI-03, BUG-UI-04 | [BUG-UI-03](https://github.com/MarryBye/TestCycleIPZ403/issues/19), [BUG-UI-04](https://github.com/MarryBye/TestCycleIPZ403/issues/20) |
 | Pull Request та CI | [PR #18](https://github.com/MarryBye/TestCycleIPZ403/pull/18), [перший успішний прогін Playwright (chromium)](https://github.com/MarryBye/TestCycleIPZ403/actions/runs/50636817661) |
