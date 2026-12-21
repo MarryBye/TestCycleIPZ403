@@ -8,10 +8,10 @@
 
 | ID | Запит | Фактичний результат | Статус |
 |---|---|---|---|
-| CHK-PET-01 | `POST /pet`, валідний Pet з `id=1797874491`, `name=Manual CRUD validation 2026-12-21`, `photoUrls` як масив | HTTP 200, тіло відповіді містить передані поля Pet | Pass |
-| CHK-PET-02 | `GET /pet/1797874491` | HTTP 200, повернуто створений Pet зі статусом `available` | Pass |
-| CHK-PET-03 | `PUT /pet`, той самий ID, ім'я змінено на `Manual CRUD validation updated`, статус на `sold` | HTTP 200, тіло відповіді містить оновлене ім'я та статус | Pass |
-| CHK-PET-04 | `DELETE /pet/1797874491`, потім `GET /pet/1797874491` | DELETE: HTTP 200; повторний GET: HTTP 404, `{"code":1,"type":"error","message":"Pet not found"}` | Pass |
+| [CHK-PET-01 (#27)](https://github.com/MarryBye/TestCycleIPZ403/issues/27) | `POST /pet`, валідний Pet з `id=1797874491`, `name=Manual CRUD validation 2026-12-21`, `photoUrls` як масив | HTTP 200, тіло відповіді містить передані поля Pet | Pass |
+| [CHK-PET-02 (#28)](https://github.com/MarryBye/TestCycleIPZ403/issues/28) | `GET /pet/1797874491` | HTTP 200, повернуто створений Pet зі статусом `available` | Pass |
+| [CHK-PET-03 (#29)](https://github.com/MarryBye/TestCycleIPZ403/issues/29) | `PUT /pet`, той самий ID, ім'я змінено на `Manual CRUD validation updated`, статус на `sold` | HTTP 200, тіло відповіді містить оновлене ім'я та статус | Pass |
+| [CHK-PET-04 (#30)](https://github.com/MarryBye/TestCycleIPZ403/issues/30) | `DELETE /pet/1797874491`, потім `GET /pet/1797874491` | DELETE: HTTP 200; повторний GET: HTTP 404, `{"code":1,"type":"error","message":"Pet not found"}` | Pass |
 
 Тестовий запис видалено після перевірки.
 
@@ -21,28 +21,28 @@
 
 | ID | Запит | Очікуваний результат | Фактичний результат | Висновок |
 |---|---|---|---|---|
-| NEG-PET-01 | `POST /pet`, `photoUrls` передано рядком `"not-an-array"` замість масиву | HTTP 400 з повідомленням про невалідне тіло | HTTP 500, `{"code":500,"type":"unknown","message":"something bad happened"}` | Fail. Серверна помилка замість контрольованої помилки валідації |
-| NEG-PET-02 | `POST /pet`, поле `name` відсутнє | HTTP 400 через відсутнє обов'язкове поле | HTTP 200; відповідь прийняла Pet без `name` | Fail. Обов'язковість поля не перевіряється |
-| NEG-PET-03 | `GET /pet/1797874495` для неіснуючого ID | HTTP 404 | HTTP 404, `{"code":1,"type":"error","message":"Pet not found"}` | Pass. Код і повідомлення відповідають очікуванню |
-| NEG-PET-04 | `GET /pet/not-a-number` | HTTP 400 для некоректного числового параметра | HTTP 404, тіло містить `NumberFormatException` | Fail. Повертається неправильний статус і внутрішня помилка перетворення |
+| [NEG-PET-01 (#32)](https://github.com/MarryBye/TestCycleIPZ403/issues/32) | `POST /pet`, `photoUrls` передано рядком `"not-an-array"` замість масиву | HTTP 400 з повідомленням про невалідне тіло | HTTP 500, `{"code":500,"type":"unknown","message":"something bad happened"}` | Fail. Серверна помилка замість контрольованої помилки валідації |
+| [NEG-PET-02 (#33)](https://github.com/MarryBye/TestCycleIPZ403/issues/33) | `POST /pet`, поле `name` відсутнє | HTTP 400 через відсутнє обов'язкове поле | HTTP 200; відповідь прийняла Pet без `name` | Fail. Обов'язковість поля не перевіряється |
+| [NEG-PET-03 (#34)](https://github.com/MarryBye/TestCycleIPZ403/issues/34) | `GET /pet/987654321` для неіснуючого ID | HTTP 404 | HTTP 404, `{"code":1,"type":"error","message":"Pet not found"}` | Pass. Код і повідомлення відповідають очікуванню |
+| [NEG-PET-04 (#35)](https://github.com/MarryBye/TestCycleIPZ403/issues/35) | `GET /pet/not-a-number` | HTTP 400 для некоректного числового параметра | HTTP 404, тіло містить `NumberFormatException` | Fail. Повертається неправильний статус і внутрішня помилка перетворення |
 
-Після негативного POST без `name` створений запис видалено через DELETE. Перевірка POST з некоректним типом `photoUrls` завершилася HTTP 500 і запису не створила. Негативні сценарії NEG-PET-01, NEG-PET-02 і NEG-PET-04 демонструють неузгоджене опрацювання помилкових вхідних даних та пов'язані з BUG-API-01.
+Після негативного POST без `name` створений запис видалено через DELETE. Перевірка POST з некоректним типом `photoUrls` завершилася HTTP 500 і запису не створила. Негативні сценарії NEG-PET-01, NEG-PET-02 і NEG-PET-04 демонструють неузгоджене опрацювання помилкових вхідних даних та пов'язані з [BUG-API-01 (#36)](https://github.com/MarryBye/TestCycleIPZ403/issues/36). Знімки фактичних Swagger-відповідей прикріплено до Issues #32, #33 і #36.
 
 ### 2.3 API баг-репорт
 
-#### BUG-API-01. Некоректні дані для `/pet` не проходять належну валідацію
+#### [BUG-API-01. POST `/pet` приймає запис без обов'язкового `name`](https://github.com/MarryBye/TestCycleIPZ403/issues/36)
 
 - Severity: Major.
 - Module: Backend API `/pet` (Swagger Petstore).
 - Середовище: Swagger UI, Chromium, Windows; API `https://petstore.swagger.io/v2`.
-- Пов'язані перевірки: NEG-PET-01, NEG-PET-02, NEG-PET-04.
+- Пов'язані перевірки: NEG-PET-01 (#32), NEG-PET-02 (#33), NEG-PET-04 (#35).
 - Очікуваний результат: запит з некоректним типом або без обов'язкового поля має відхилятися з HTTP 400; некоректний `petId` має повертати HTTP 400.
 - Фактичний результат: невідповідний тип `photoUrls` дає HTTP 500, відсутній `name` приймається з HTTP 200, а нечисловий `petId` дає HTTP 404 з повідомленням `NumberFormatException`.
-- Докази: знімки відповідей Swagger UI зафіксовано під час прогону. Посилання на вкладення Issue: TODO після створення Issue у GitHub.
+- Докази: скриншот відповіді POST /pet без `name` прикріплено в коментарі до Issue #36; скриншоти NEG-PET-01 і NEG-PET-02 додано відповідно до Issues #32 і #33.
 
 ### 2.4 API автотести `/pet`
 
-Файл: `tests/api_pet.spec.js`. Тести використовують Playwright `request` і `baseURL` з `playwright.config.js`. `PET_URL` доповнює `baseURL` суфіксом `/pet`, щоб запити йшли до `/v2/pet`.
+Файл: `tests/api_pet.spec.js`, [Issue AUTOTEST-API-PET (#31)](https://github.com/MarryBye/TestCycleIPZ403/issues/31). Тести використовують Playwright `request` і `baseURL` з `playwright.config.js`. `PET_URL` доповнює `baseURL` суфіксом `/pet`, щоб запити йшли до `/v2/pet`.
 
 1. Повний CRUD-цикл: генерується унікальний `id` та ім'я; перевіряються POST 200 і тіло відповіді, GET 200, PUT 200 з оновленими полями, повторний GET 200, DELETE 200 і фінальний GET 404. Якщо проміжна перевірка завершується помилкою, `finally` видаляє створений запис.
 2. Фільтр і негативний пошук: `GET /pet/findByStatus?status=available` має повертати HTTP 200 та масив; окремий GET за унікальним неіснуючим ID має повертати HTTP 404 і `Pet not found`.
@@ -75,11 +75,14 @@ expect(await missingResponse.json()).toMatchObject({ message: 'Pet not found' })
 
 ### 2.5 Синхронізація даних між запитом і Swagger UI
 
-Тестовий Pet з `id=1797874496` створено HTTP POST-запитом з окремого клієнта, відповідь сервера - HTTP 200. Потім у Swagger UI виконано `GET /pet/1797874496`: отримано HTTP 200 та запис `Cross-client sync check`. Після знімка відповіді запис видалено у Swagger UI: DELETE повернув HTTP 200. Доказ синхронізації зафіксовано знімком відповіді Swagger UI; додати його до Issue після входу до GitHub.
+Тестовий Pet з `id=1797874496` створено HTTP POST-запитом з окремого клієнта, відповідь сервера - HTTP 200. Потім у Swagger UI виконано `GET /pet/1797874496`: отримано HTTP 200 та запис `Cross-client sync check`. Після знімка відповіді запис видалено у Swagger UI: DELETE повернув HTTP 200. Початковий знімок був захоплений під час перевірки, але не збережений як вкладення GitHub.
 
-DELETE не вимикався в постійному коді та не потрапляє до PR. Автоматизований прогін Playwright локально не вдалося запустити через відсутність Node.js у середовищі.
+DELETE не вимикався в постійному коді та не потрапляє до PR. Локальний запуск `npx playwright test tests/api_pet.spec.js --project=chromium` завершився успішно: 2 passed. Повторний запуск з `--repeat-each=3` також пройшов: 6 passed. Node.js v26.15.0; тести виконано у проєкті `chromium`.
 
 ## Посилання на Issues і Pull Request
 
-- Issues CHK-PET-01..04, NEG-PET-01..04, AUTOTEST-API-PET і BUG-API-01: TODO, потрібен вхід до GitHub для створення та прикріплення доказів.
-- Pull Request: TODO.
+- CHK-PET-01..04: #27, #28, #29, #30.
+- NEG-PET-01..04: #32, #33, #34, #35.
+- AUTOTEST-API-PET: #31.
+- BUG-API-01: #36.
+- Pull Request: буде додано після створення.
