@@ -85,4 +85,4 @@ DELETE не вимикався в постійному коді та не пот
 - NEG-PET-01..04: #32, #33, #34, #35.
 - AUTOTEST-API-PET: #31.
 - BUG-API-01: #36.
-- Pull Request: буде додано після створення.
+- Pull Request: [#37](https://github.com/MarryBye/TestCycleIPZ403/pull/37), рев'юер MarryBye (Віктор); CI `Playwright (chromium)` пройшов успішно.
