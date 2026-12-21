@@ -26,7 +26,7 @@
 | [NEG-PET-03 (#34)](https://github.com/MarryBye/TestCycleIPZ403/issues/34) | `GET /pet/987654321` для неіснуючого ID | HTTP 404 | HTTP 404, `{"code":1,"type":"error","message":"Pet not found"}` | Pass. Код і повідомлення відповідають очікуванню |
 | [NEG-PET-04 (#35)](https://github.com/MarryBye/TestCycleIPZ403/issues/35) | `GET /pet/not-a-number` | HTTP 400 для некоректного числового параметра | HTTP 404, тіло містить `NumberFormatException` | Fail. Повертається неправильний статус і внутрішня помилка перетворення |
 
-Після негативного POST без `name` створений запис видалено через DELETE. Перевірка POST з некоректним типом `photoUrls` завершилася HTTP 500 і запису не створила. Негативні сценарії NEG-PET-01, NEG-PET-02 і NEG-PET-04 демонструють неузгоджене опрацювання помилкових вхідних даних та пов'язані з [BUG-API-01 (#36)](https://github.com/MarryBye/TestCycleIPZ403/issues/36). Знімки фактичних Swagger-відповідей прикріплено до Issues #32, #33 і #36.
+Для NEG-PET-04 Swagger UI не відправляє нечисловий `petId` через клієнтську перевірку типу `integer`, тому фактичну відповідь сервера отримано прямим GET до API URL. Після негативного POST без `name` створений запис видалено через DELETE. Перевірка POST з некоректним типом `photoUrls` завершилася HTTP 500 і запису не створила. Негативні сценарії NEG-PET-01, NEG-PET-02 і NEG-PET-04 демонструють неузгоджене опрацювання помилкових вхідних даних та пов'язані з [BUG-API-01 (#36)](https://github.com/MarryBye/TestCycleIPZ403/issues/36). Скріншоти ручного CRUD-прогону додано до Issues #27–#30, негативних перевірок — до Issues #32–#36.
 
 ### 2.3 API баг-репорт
 
