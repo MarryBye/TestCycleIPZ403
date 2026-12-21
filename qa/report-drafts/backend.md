@@ -75,7 +75,7 @@ expect(await missingResponse.json()).toMatchObject({ message: 'Pet not found' })
 
 ### 2.5 Синхронізація даних між запитом і Swagger UI
 
-Тестовий Pet з `id=1797874496` створено HTTP POST-запитом з окремого клієнта, відповідь сервера - HTTP 200. Потім у Swagger UI виконано `GET /pet/1797874496`: отримано HTTP 200 та запис `Cross-client sync check`. Після знімка відповіді запис видалено у Swagger UI: DELETE повернув HTTP 200. Початковий знімок був захоплений під час перевірки, але не збережений як вкладення GitHub.
+Тестовий Pet з `id=1797880222490` створено окремим REST-клієнтом: POST повернув HTTP 200. У Swagger UI запит `GET /pet/1797880222490` повернув HTTP 200 і той самий запис `Cross-client sync evidence`. Скріншот прикріплено до коментаря в [Issue AUTOTEST-API-PET (#31)](https://github.com/MarryBye/TestCycleIPZ403/issues/31#issuecomment-7923604533). Після перевірки контрольний GET повернув HTTP 404; під час спроби очищення DELETE також повернув HTTP 404, тобто запис уже був відсутній.
 
 DELETE не вимикався в постійному коді та не потрапляє до PR. Локальний запуск `npx playwright test tests/api_pet.spec.js --project=chromium` завершився успішно: 2 passed. Повторний запуск з `--repeat-each=3` також пройшов: 6 passed. Node.js v26.15.0; тести виконано у проєкті `chromium`.
 
