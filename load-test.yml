@@ -1,0 +1,49 @@
+# Сценарій навантажувального тестування Artillery для GET /store/inventory (Swagger Petstore).
+# Власник: Учасник 4 - Performance & Analytics QA Engineer.
+#
+# Режими задано як окремі середовища, щоб метрики Warm-up і Stress не змішувалися:
+#   npx artillery run --environment warmup load-test.yml   # LOAD-WARMUP: 5 RPS / 10 с, 50 запитів
+#   npx artillery run --environment stress load-test.yml   # LOAD-STRESS: 50 RPS / 20 с, 1000 запитів
+#
+# SLA з ТЗ: p95 <= 500 мс, відсоток помилок < 1 %.
+# Звіти Artillery (report.json, artillery-report/) у репозиторій не комітяться.
+# Прогони виконуються у Sprint 2. Artillery 2.x потребує Node.js >= 22.18.
+
+config:
+  target: "https://petstore.swagger.io/v2"
+  http:
+    # Запит без відповіді довше 10 с завершується помилкою errors.ETIMEDOUT.
+    timeout: 10
+  plugins:
+    # Кожна відповідь має бути 200 і JSON; інші відповіді рахуються як помилки віртуального користувача.
+    expect:
+      outputFormat: silent
+      reportFailuresAsErrors: true
+    # Автоматична перевірка SLA після прогону (ненульовий код виходу при порушенні).
+    ensure:
+      thresholds:
+        - http.response_time.p95: 500
+      # (created - completed) / created * 100 <= 0.99, тобто помилок строго менше 1 %.
+      maxErrorRate: 0.99
+  environments:
+    warmup:
+      phases:
+        - name: "LOAD-WARMUP: 5 RPS / 10 s (50 requests)"
+          duration: 10
+          arrivalRate: 5
+    stress:
+      phases:
+        - name: "LOAD-STRESS: 50 RPS / 20 s (1000 requests)"
+          duration: 20
+          arrivalRate: 50
+
+scenarios:
+  - name: "GET /store/inventory"
+    flow:
+      - get:
+          url: "/store/inventory"
+          headers:
+            accept: "application/json"
+          expect:
+            - statusCode: 200
+            - contentType: json
