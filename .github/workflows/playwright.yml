@@ -36,10 +36,8 @@ jobs:
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
 
-      # --pass-with-no-tests дозволяє зеленому прогону на етапі каркаса,
-      # поки в репозиторії ще немає автотестів. Прибрати після першого PR з тестами.
       - name: Run Playwright tests
-        run: npx playwright test --pass-with-no-tests
+        run: npx playwright test
 
       - name: Upload Playwright HTML report
         if: always()
