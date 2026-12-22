@@ -1,7 +1,7 @@
 # Внесок учасника 4: API /store і навантажувальне тестування
 
-Роль: Performance & Analytics QA Engineer. Sprint 1. Модулі: Backend API `/store` (Swagger Petstore) і Performance (Artillery).
-Гілка: `feat/mykyta-api-store`. Рев'юер PR: Учасник 2 (Frontend).
+Роль: Performance & Analytics QA Engineer. Sprint 1-2. Модулі: Backend API `/store` (Swagger Petstore) і Performance (Artillery).
+Гілки: `feat/mykyta-api-store` (Sprint 1, рев'юер Учасник 2), `feat/mykyta-load-dashboard` (Sprint 2, рев'юер Учасник 1).
 
 Середовище ручних перевірок: Swagger UI <https://petstore.swagger.io/> (Swagger Petstore 1.0.9, OAS 2.0), базова адреса API `https://petstore.swagger.io/v2`, сервер відповідей `Jetty(9.4.58.v20250814)`. Браузер: Chromium 156.0.8078.129 (вбудований браузер Claude desktop), macOS 26.7.3. Дата і час перевірок: 20.12.2026, 21:16-21:19 GMT (за заголовком `date` відповідей сервера).
 
@@ -254,44 +254,50 @@ scenarios:
             - contentType: json
 ```
 
-## 5. План навантажувальних прогонів (Sprint 2)
+## 5. Результати навантажувальних прогонів
 
-1. Дочекатися merge PR з `/store`-тестами в `main` (залежність за пайплайном команди).
-2. Запустити прогони локально (Artillery 2.x потребує Node.js 22.18 або новіше):
-   - `npx artillery run --environment warmup --output artillery-report/warmup.json load-test.yml`;
-   - `npx artillery run --environment stress --output artillery-report/stress.json load-test.yml`.
-3. Зберегти скріншоти консольного підсумку Artillery (Summary report і блок Checks) для кожного прогону. JSON-звіти лишаються локально в `artillery-report/` (каталог у `.gitignore`), у репозиторій не комітяться.
-4. Заповнити таблицю 3 фактичними метриками і висновком щодо SLA, додати результати в картки LOAD-WARMUP і LOAD-STRESS.
-5. Якщо під Stress буде зафіксовано деградацію часу відгуку понад SLA або `errors.ETIMEDOUT`, оформити BUG-PERF-01 через форму Bug Report з реальними цифрами і скріншотами.
-6. Використати метрики для віджетів 3 і 4 QA-дашборду.
+Прогони виконано 22.12.2026 о 08:47-08:49 UTC з локального комп'ютера (macOS, Node.js 26.13.1, Artillery 2.0.34).
 
-## 6. Шаблон таблиці метрик
+Таблиця 3 - Метрики GET /store/inventory
 
-Таблиця 3 - Метрики навантажувальних прогонів GET /store/inventory (заповнюється після реальних прогонів у Sprint 2)
-
-| Метрика (показник Artillery) | LOAD-WARMUP, 5 RPS / 10 с | LOAD-STRESS, 50 RPS / 20 с |
+| Метрика | 5 запитів/с, 10 с | 50 запитів/с, 20 с |
 |---|---|---|
-| Заплановано запитів | 50 | 1000 |
-| Надіслано запитів (`http.requests`) | TODO | TODO |
-| Відповідей 200 (`http.codes.200`) | TODO | TODO |
-| Помилок усього (`vusers.failed`) | TODO | TODO |
-| З них `errors.ETIMEDOUT` | TODO | TODO |
-| Відсоток помилок, % | TODO | TODO |
-| Фактичний RPS (`http.request_rate`) | TODO | TODO |
-| min, мс | TODO | TODO |
-| median, мс | TODO | TODO |
-| mean, мс | TODO | TODO |
-| p95, мс | TODO | TODO |
-| max, мс | TODO | TODO |
-| p95 <= 500 мс | TODO | TODO |
-| Помилок < 1 % | TODO | TODO |
-| Висновок щодо SLA | TODO | TODO |
+| Надіслано запитів | 50 | 1000 |
+| Відповідей 200 OK | 50 (100 %) | 1000 (100 %) |
+| ETIMEDOUT | 0 | 0 |
+| Фактичний RPS | 5,1 | 48,3 |
+| min, мс | 117 | 110 |
+| median, мс | 130,3 | 127,8 |
+| mean, мс | 145 | 129,6 |
+| p95, мс | 210,6 | 141,2 |
+| max, мс | 277 | 230 |
+| p95 <= 500 мс | Так | Так |
+| Помилок < 1 % | Так | Так |
 
-## 7. Посилання
+Фактичний RPS - це кількість запитів, поділена на час від першого запиту до останньої відповіді (9,7 с і 20,7 с). Artillery у підсумку показує округлені 10/sec і 50/sec.
+
+Стрес-прогін повторено ще раз з тими самими параметрами: 1000 відповідей 200 OK, ETIMEDOUT 0, p95 144 мс, max 185 мс.
+
+Консольні звіти: [5 запитів/с](performance-evidence/load-warmup.png), [50 запитів/с](performance-evidence/load-stress.png). HTML-звіту немає: команду `artillery report` у версії 2.0.34 вимкнено.
+
+## 6. BUG-PERF-01
+
+Баг-репорт не створено, бо дефект не відтворився: в обох стрес-прогонах немає ETIMEDOUT, а найдовша відповідь тривала 230 мс при порозі 500 мс.
+
+## 7. Висновок щодо SLA
+
+SLA виконано: p95 під навантаженням 50 запитів/с дорівнює 141,2 мс (поріг 500 мс), помилок 0 %. Під час прогонів сервер не сповільнився.
+
+p95 потрібен, бо середнє значення приховує повільні відповіді. Він показує час, у який вклалися 95 % запитів, і не залежить від кількох випадкових затримок, як max.
+
+## 8. Дашборд
+
+Сторінка [dashboard/index.html](../../dashboard/index.html) містить 4 графіки: статус автотестів, баги за критичністю і модулями, час відповіді, надійність під навантаженням. [Скріншот](performance-evidence/dashboard.png).
+
+## 9. Посилання
 
 | Артефакт | Посилання GitHub |
 |---|---|
-| CHK-STORE-01, CHK-STORE-02 | [CHK-STORE-01](https://github.com/MarryBye/TestCycleIPZ403/issues/21), [CHK-STORE-02](https://github.com/MarryBye/TestCycleIPZ403/issues/22) |
-| AUTOTEST-API-STORE | [AUTOTEST-API-STORE](https://github.com/MarryBye/TestCycleIPZ403/issues/23) |
-| LOAD-WARMUP, LOAD-STRESS (Sprint 2) | [LOAD-WARMUP](https://github.com/MarryBye/TestCycleIPZ403/issues/24), [LOAD-STRESS](https://github.com/MarryBye/TestCycleIPZ403/issues/25) |
-| Pull Request та CI | [PR #26](https://github.com/MarryBye/TestCycleIPZ403/pull/26), перевірка Playwright (chromium) у вкладці Checks PR |
+| CHK-STORE-01, CHK-STORE-02 | [#21](https://github.com/MarryBye/TestCycleIPZ403/issues/21), [#22](https://github.com/MarryBye/TestCycleIPZ403/issues/22) |
+| AUTOTEST-API-STORE | [#23](https://github.com/MarryBye/TestCycleIPZ403/issues/23), [PR #26](https://github.com/MarryBye/TestCycleIPZ403/pull/26) |
+| LOAD-WARMUP, LOAD-STRESS | [#24](https://github.com/MarryBye/TestCycleIPZ403/issues/24), [#25](https://github.com/MarryBye/TestCycleIPZ403/issues/25) |
