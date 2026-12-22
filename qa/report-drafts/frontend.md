@@ -1,51 +1,30 @@
-# Внесок учасника 2: каталог AcademyBugs
+# Перевірка каталогу AcademyBugs
 
-Sprint 1. Модуль UI Frontend. Початкова сторінка: [Find Bugs](https://academybugs.com/find-bugs/).
-Перевірки виконано в Chromium 161.0.8219.4 на macOS 27.0.1, при розмірі області перегляду 1365 × 1000. Для кожного сценарію відкрито окремий сеанс браузера. Кроки виконано через видимі елементи інтерфейсу в графічному браузері під керуванням Playwright; результат перевірено окремо від прогону регресійних автотестів.
+Початкова сторінка: [каталог AcademyBugs](https://academybugs.com/find-bugs/).
+Середовище: Chromium 161.0.8219.4, macOS 27.0.1, область перегляду 1365 × 1000.
 
-## US-03. Сортування й розмір видачі каталогу
+## Сценарії користувача
 
-Покупець сортує товари за назвою, щоб швидше знайти потрібний товар, і за потреби обмежує кількість товарів на сторінці. Передумова: відкрито каталог Find Bugs. Основний потік: вибрати Title A–Z і перевірити порядок назв. Альтернативний потік: після сортування вибрати View 10; порядок має зберегтися, а кількість товарів на сторінці має зменшитися до 10.
+- [US-03: сортування й кількість товарів на сторінці](https://github.com/MarryBye/TestCycleIPZ403/issues/11). Покупець сортує товари за назвою або після сортування обмежує їх кількість до 10 на сторінці.
+- [US-04: пошук і фільтрація за ціною](https://github.com/MarryBye/TestCycleIPZ403/issues/12). Покупець шукає товар за назвою або додатково звужує результати за ціною.
 
-## US-04. Пошук товарів і уточнення результатів
+## Перевірки
 
-Покупець шукає товар за назвою та уточнює результати за ціною. Передумова: з каталогу відкрито картку товару, де доступний блок Product Search. Основний потік: знайти товар за запитом `Hoodie`. Альтернативний потік: додати обмеження за ціною до результатів пошуку. Критерій комбінованого фільтра: результати відповідають обом умовам, поки покупець сам не скинув одну з них.
-
-## Результати перевірки
-
-| ID | Use Case | Дії | Очікуваний результат | Фактичний результат | Статус і доказ |
+| Сценарій | Перевірка | Дії | Очікувано | Фактично | Підсумок |
 |---|---|---|---|---|---|
-| TC-05 | US-03 | У каталозі вибрати Title A–Z. | Усі назви йдуть в алфавітному порядку. | Показано 18 товарів в алфавітному порядку: від Black Over-the-shoulder Handbag до White Underground Tshirt. | Pass, [скріншот](frontend-evidence/tc-05.jpg) |
-| TC-06 | US-03 | Після Title A–Z натиснути View 10. | Показано перші 10 товарів у тому самому порядку. | Залишилися 18 товарів і активний View 25; показано повідомлення про збій. | Fail, [скріншот](frontend-evidence/tc-06.jpg) |
-| TC-07 | US-04 | Відкрити Blue Hoodie, ввести `Hoodie` у Product Search і натиснути Search. | Видача містить лише товар, що відповідає запиту. | Показано один товар: Blue Hoodie. | Pass, [скріншот](frontend-evidence/tc-07.jpg) |
-| TC-08 | US-04 | На сторінці результатів `Hoodie` натиснути ціновий діапазон $15.00 – $19.99. | Немає товарів, що одночасно містять `Hoodie` в назві та коштують у межах діапазону. | Запит `Hoodie` зник з URL. Показано один товар: Flamingo Tshirt за $15.14, який не відповідає пошуковому запиту. | Fail, [скріншот](frontend-evidence/tc-08.jpg) |
+| US-03 | [TC-05](https://github.com/MarryBye/TestCycleIPZ403/issues/13) | Вибрати Title A–Z у каталозі. | Товари впорядковано за назвою. | 18 товарів в алфавітному порядку. | Пройдено, [знімок](frontend-evidence/tc-05.jpg) |
+| US-03 | [TC-06](https://github.com/MarryBye/TestCycleIPZ403/issues/14) | Після Title A–Z натиснути View 10. | Перші 10 товарів у тому самому порядку. | Залишилося 18 товарів і View 25; з’явилося повідомлення про збій. | Не пройдено, [знімок](frontend-evidence/tc-06.jpg) |
+| US-04 | [TC-07](https://github.com/MarryBye/TestCycleIPZ403/issues/15) | Відкрити Blue Hoodie, ввести `Hoodie` у поле пошуку й натиснути Search. | Показано лише товари, що відповідають запиту. | Один товар: Blue Hoodie. | Пройдено, [знімок](frontend-evidence/tc-07.jpg) |
+| US-04 | [TC-08](https://github.com/MarryBye/TestCycleIPZ403/issues/16) | У результатах пошуку `Hoodie` вибрати діапазон $15.00 – $19.99. | Жоден товар не відповідає обом умовам. | Запит скинуто, показано Flamingo Tshirt за $15.14. | Не пройдено, [знімок](frontend-evidence/tc-08.jpg) |
 
-## Реєстр дефектів
+## Дефекти інтерфейсу
 
-### BUG-UI-03. View 10 не змінює розмір видачі
+| Дефект | Критичність | Сценарій і перевірка | Підтвердження |
+|---|---|---|---|
+| [BUG-UI-03: View 10 не змінює кількість товарів](https://github.com/MarryBye/TestCycleIPZ403/issues/19) | Значна (Major) | US-03, TC-06 | [Знімок збою](frontend-evidence/tc-06.jpg), [дефект № 22 на AcademyBugs](frontend-evidence/bug-ui-03-counter.jpg) |
+| [BUG-UI-04: фільтр за ціною скидає запит](https://github.com/MarryBye/TestCycleIPZ403/issues/20) | Значна (Major) | US-04, TC-08 | [До](frontend-evidence/tc-07.jpg) і [після фільтрації](frontend-evidence/tc-08.jpg). Підтвердження в лічильнику AcademyBugs не зафіксовано. |
 
-- Критичність: Major. Модуль: UI Frontend (AcademyBugs). Пов'язані артефакти: US-03 і TC-06.
-- Кроки: відкрити Find Bugs, вибрати Title A–Z, натиснути View 10.
-- Очікувано: відобразяться 10 товарів зі збереженням сортування; наступні товари доступні на наступній сторінці.
-- Фактично: список залишається на 18 товарах, виділено View 25; сайт показує повідомлення про crash.
-- Докази: [результат TC-06](frontend-evidence/tc-06.jpg), [підтвердження AcademyBugs, Bug #22](frontend-evidence/bug-ui-03-counter.jpg). AcademyBugs прийняв тип Crash та очікуваний результат і відкрив звіт Bug #22.
+## Автоматичні перевірки
 
-### BUG-UI-04. Фільтр за ціною скидає пошуковий запит
-
-- Критичність: Major. Модуль: UI Frontend (AcademyBugs). Пов'язані артефакти: US-04 і TC-08.
-- Кроки: відкрити Find Bugs, перейти за посиланням Blue Hoodie, знайти `Hoodie` через Product Search і в результатах вибрати $15.00 – $19.99.
-- Очікувано: видача враховує пошук і діапазон; якщо збігів немає, показано порожній результат.
-- Фактично: після вибору діапазону URL змінюється з `/store/?ec_search=Hoodie` на `/store/?perpage=25&pricepoint=7`, а у видачі з'являється Flamingo Tshirt за $15.14. Фільтр застосовано до всього каталогу, а не до результатів пошуку.
-- Докази: [результат пошуку до фільтрації](frontend-evidence/tc-07.jpg), [результат після фільтрації](frontend-evidence/tc-08.jpg). Форма підтвердження дефекту AcademyBugs для цього сценарію не з'явилася; підтвердження лічильником немає.
-
-## Автоматизація та GitHub
-
-[Лістинг UI-автотестів](../../tests/ui_catalog.spec.js): сортування за назвою та пошук за назвою. Локальний прогін Playwright у проєкті Chromium: 2 із 2 тестів пройшли. Провалені сценарії не автоматизовано.
-
-| Артефакти | Посилання GitHub |
-|---|---|
-| US-03, US-04 | [US-03](https://github.com/MarryBye/TestCycleIPZ403/issues/11), [US-04](https://github.com/MarryBye/TestCycleIPZ403/issues/12) |
-| TC-05, TC-06, TC-07, TC-08 | [TC-05](https://github.com/MarryBye/TestCycleIPZ403/issues/13), [TC-06](https://github.com/MarryBye/TestCycleIPZ403/issues/14), [TC-07](https://github.com/MarryBye/TestCycleIPZ403/issues/15), [TC-08](https://github.com/MarryBye/TestCycleIPZ403/issues/16) |
-| AUTOTEST-UI-CATALOG | [AUTOTEST-UI-CATALOG](https://github.com/MarryBye/TestCycleIPZ403/issues/17) |
-| BUG-UI-03, BUG-UI-04 | [BUG-UI-03](https://github.com/MarryBye/TestCycleIPZ403/issues/19), [BUG-UI-04](https://github.com/MarryBye/TestCycleIPZ403/issues/20) |
-| Pull Request та CI | [PR #18](https://github.com/MarryBye/TestCycleIPZ403/pull/18), [перший успішний прогін Playwright (chromium)](https://github.com/MarryBye/TestCycleIPZ403/actions/runs/50636817661) |
+- [TC-05: сортування](../../tests/ui_catalog.spec.js#L13) і [TC-07: пошук](../../tests/ui_catalog.spec.js#L26). У Chromium пройшли обидві перевірки. Невдалі сценарії не автоматизовано.
+- [Задача № 17](https://github.com/MarryBye/TestCycleIPZ403/issues/17), [запит на злиття № 18](https://github.com/MarryBye/TestCycleIPZ403/pull/18), [успішна перевірка GitHub Actions](https://github.com/MarryBye/TestCycleIPZ403/actions/runs/50637418875).
