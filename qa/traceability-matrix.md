@@ -5,10 +5,10 @@
 
 | Use Case | Test Case | Потік | Статус ручного прогону | Автотест | Bug Report |
 |---|---|---|---|---|---|
-| US-01 | TC-01 | Happy path | Pass | `tests/ui_cart.spec.js` | — |
-| US-01 | TC-02 | Alternative flow | Fail | — | BUG-UI-01 |
-| US-02 | TC-03 | Happy path | Pass | `tests/ui_cart.spec.js` | — |
-| US-02 | TC-04 | Alternative flow | Fail | — | BUG-UI-02 |
+| US-01 (#1) | TC-01 (#5) | Happy path | Pass | `tests/ui_cart.spec.js` (#9) | — |
+| US-01 (#1) | TC-02 (#6) | Alternative flow | Fail | — | BUG-UI-01 (#3) |
+| US-02 (#2) | TC-03 (#7) | Happy path | Pass | `tests/ui_cart.spec.js` (#9) | — |
+| US-02 (#2) | TC-04 (#8) | Alternative flow | Fail | — | BUG-UI-02 (#4) |
 | [US-03](https://github.com/MarryBye/TestCycleIPZ403/issues/11) | [TC-05](https://github.com/MarryBye/TestCycleIPZ403/issues/13) | Happy path: сортування за назвою A–Z | Pass | [TC-05](../tests/ui_catalog.spec.js#L13) | - |
 | [US-03](https://github.com/MarryBye/TestCycleIPZ403/issues/11) | [TC-06](https://github.com/MarryBye/TestCycleIPZ403/issues/14) | Alternative flow: View 10 після сортування | Fail | - | [BUG-UI-03](https://github.com/MarryBye/TestCycleIPZ403/issues/19) |
 | [US-04](https://github.com/MarryBye/TestCycleIPZ403/issues/12) | [TC-07](https://github.com/MarryBye/TestCycleIPZ403/issues/15) | Happy path: пошук Hoodie | Pass | [TC-07](../tests/ui_catalog.spec.js#L26) | - |
