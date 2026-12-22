@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QA-дашборд TestCycleIPZ403</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js"></script>
+  <style>
+    body { margin: 0 auto; padding: 24px; max-width: 1200px; background: #fff; color: #191919; font: 15px/1.4 Arial, sans-serif; }
+    h1 { margin: 0 0 4px; font-size: 24px; }
+    h2 { margin: 0 0 4px; font-size: 17px; }
+    p { margin: 0 0 12px; color: #555; }
+    a { color: #1a5fb4; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+    .card { border: 1px solid #ddd; padding: 16px; min-width: 0; }
+    .chart { position: relative; height: 300px; }
+    .numbers { display: flex; gap: 32px; margin-bottom: 8px; }
+    .numbers b { display: block; font-size: 24px; }
+    .numbers + .chart { height: 240px; }
+    @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <h1>QA-дашборд TestCycleIPZ403</h1>
+  <p>Дані на 22.12.2026. Джерела: <a href="https://github.com/MarryBye/TestCycleIPZ403/actions/runs/51001596213">прогін Playwright у GitHub Actions</a>, <a href="https://github.com/MarryBye/TestCycleIPZ403/issues?q=is%3Aissue+label%3A%22type%3A+bug%22">баг-репорти</a>, прогони Artillery (<a href="https://github.com/MarryBye/TestCycleIPZ403/issues/24">#24</a>, <a href="https://github.com/MarryBye/TestCycleIPZ403/issues/25">#25</a>).</p>
+
+  <div class="grid">
+    <div class="card">
+      <h2>1. Статус автотестів</h2>
+      <p>Пройшли 8 з 8. Failed: 0, Skipped: 0.</p>
+      <div class="chart"><canvas id="tests"></canvas></div>
+    </div>
+    <div class="card">
+      <h2>2. Баги за критичністю і модулями</h2>
+      <p>Усього 5: UI - 4, API - 1. Багів продуктивності не виявлено.</p>
+      <div class="chart"><canvas id="bugs"></canvas></div>
+    </div>
+    <div class="card">
+      <h2>3. Час відповіді GET /store/inventory, мс</h2>
+      <p>Світлі стовпці - 5 запитів/с, темні - 50 запитів/с, пунктир - поріг 500 мс.</p>
+      <div class="chart"><canvas id="time"></canvas></div>
+    </div>
+    <div class="card">
+      <h2>4. Надійність під навантаженням 50 запитів/с</h2>
+      <div class="numbers">
+        <div><b>100 %</b>200 OK</div>
+        <div><b>0</b>ETIMEDOUT</div>
+        <div><b>48,3</b>фактичний RPS</div>
+      </div>
+      <div class="chart"><canvas id="load"></canvas></div>
+    </div>
+  </div>
+
+  <script>
+    const BLUE = '#257de0', GREEN = '#00b894', ORANGE = '#f47230', RED = '#d92f30';
+
+    Chart.defaults.font.size = 13;
+    Chart.defaults.color = '#333';
+    Chart.defaults.maintainAspectRatio = false;
+    Chart.defaults.plugins.legend.position = 'bottom';
+
+    // Підписує значення на стовпцях і секторах.
+    Chart.register({
+      id: 'values',
+      afterDatasetsDraw(chart) {
+        const { ctx } = chart;
+        const round = chart.config.type === 'doughnut';
+        ctx.save();
+        ctx.textAlign = 'center';
+        ctx.fillStyle = round ? '#fff' : '#191919';
+        chart.data.datasets.forEach((set, i) => {
+          if (set.type === 'line') return;
+          chart.getDatasetMeta(i).data.forEach((item, j) => {
+            if (!set.data[j]) return;
+            const { x, y } = item.tooltipPosition();
+            ctx.fillText(set.data[j].toLocaleString('uk'), x, round ? y + 5 : y - 6);
+          });
+        });
+        ctx.restore();
+      },
+    });
+
+    new Chart('tests', {
+      type: 'doughnut',
+      data: {
+        labels: ['UI: Passed (4)', 'API: Passed (4)', 'Failed (0)', 'Skipped (0)'],
+        datasets: [{ data: [4, 4, 0, 0], backgroundColor: [BLUE, GREEN, RED, '#999'] }],
+      },
+    });
+
+    new Chart('bugs', {
+      type: 'bar',
+      data: {
+        labels: ['Critical', 'Major', 'Minor'],
+        datasets: [
+          { label: 'UI Frontend', data: [0, 3, 1], backgroundColor: BLUE },
+          { label: 'Backend API', data: [0, 1, 0], backgroundColor: GREEN },
+        ],
+      },
+      options: { scales: { x: { grid: { display: false } }, y: { max: 4, ticks: { stepSize: 1 } } } },
+    });
+
+    new Chart('time', {
+      type: 'bar',
+      data: {
+        labels: ['min', 'median', 'mean', 'p95', 'max'],
+        datasets: [
+          { type: 'line', label: 'Поріг 500 мс', data: [500, 500, 500, 500, 500], borderColor: RED, borderDash: [6, 4], borderWidth: 2, pointRadius: 0 },
+          { label: '5 запитів/с', data: [117, 130.3, 145, 210.6, 277], backgroundColor: ['#a8cbf2', '#a8cbf2', '#a8cbf2', '#fac3a3', '#f5aaaa'] },
+          { label: '50 запитів/с', data: [110, 127.8, 129.6, 141.2, 230], backgroundColor: [BLUE, BLUE, BLUE, ORANGE, RED] },
+        ],
+      },
+      options: {
+        plugins: { legend: { display: false } },
+        scales: { x: { grid: { display: false } }, y: { max: 600 } },
+      },
+    });
+
+    new Chart('load', {
+      type: 'doughnut',
+      data: {
+        labels: ['200 OK (1000)', 'ETIMEDOUT (0)'],
+        datasets: [{ data: [1000, 0], backgroundColor: [GREEN, RED] }],
+      },
+    });
+  </script>
+</body>
+</html>
