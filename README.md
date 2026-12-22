@@ -17,12 +17,12 @@
 |---|---|---|
 | Лук'янов Віктор | QA Lead, CI/CD & E2E Architect | Репозиторій і дошка, `playwright.config.js`, GitHub Actions, базові UI Use Cases, `tests/ui_cart.spec.js`, Code Review, Merge, фінальний звіт |
 | Стуєнко Денис | Frontend UI QA Engineer | Нові UI Use Cases, `tests/ui_catalog.spec.js`, UI баг-репорти, Code Review |
-| Лапін Микита | Backend API QA Engineer | Ручні CRUD і негативні перевірки `/pet`, `tests/api_pet.spec.js`, API баг-репорт, Code Review |
-| Вахідов Арсен | Performance & Analytics QA Engineer | `/store` автотести `tests/api_store.spec.js`, `load-test.yml`, Artillery, QA-дашборд, аналіз SLA, Code Review |
+| Вахідов Арсен | Backend API QA Engineer | Ручні CRUD і негативні перевірки `/pet`, `tests/api_pet.spec.js`, API баг-репорт, Code Review |
+| Лапін Микита | Performance & Analytics QA Engineer | `/store` автотести `tests/api_store.spec.js`, `load-test.yml`, Artillery, QA-дашборд, аналіз SLA, Code Review |
 
 ## Посилання
 
-- **Дошка завдань (GitHub Project):** буде додано після створення проєкту на GitHub
+- **Дошка завдань (GitHub Project):** <https://github.com/users/MarryBye/projects/1>
 - **GitHub Actions:** <https://github.com/MarryBye/TestCycleIPZ403/actions>
 - **Командний звіт:** [REPORT.docx](REPORT.docx)
 - **Матриця трасування:** [qa/traceability-matrix.md](qa/traceability-matrix.md)
